@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="avatar">🍔</div>
+        <div>
+          <h3>Your Restaurant</h3>
+          <p>Your Slogan</p>
+        </div>
+      </div>
+
+      <div class="menu-list">
+        <h5>Quick Links</h5>
+        <ol>
+          <li id="homeLink"><a href="index.html">Home</a></li>
+          <li id="idLink"><a href="orders.html">Your Orders</a></li>
+          <li>Wallet</li>
+          <li>Profile</li>
+          <li id="menuLink"><a href="#">Logout</a></li>
+        </ol>
+      </div>
+
+      <div class="about">
+        <h5>More About Us</h5>
+        <ol>
+          <li>Our Blog</li>
+          <li>Upcoming Dishes</li>
+          <li>Our Story</li>
+          <li>Social Media Links</li>
+        </ol>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="search-box">
+          <i class="fa fa-search"></i>
+          <input type="text" placeholder="Search Food Item" />
+        </div>
+        <div class="nav-buttons">
+          <button class="btn red">Sign Up</button>
+          <button class="btn red">Login</button>
+        </div>
+        <div class="Avatar">🍔</div>
+      </nav>
+
+      <!-- Home Page -->
+      <section id="home">
+        <div class="hero">
+          <img src="7bd70acf-c7b0-4cee-9a49-8436f91ead02.png" alt="hero image" />
+        </div>
+      </section>
+
+      <!-- Menu section -->
+      <section id="menu">
+        <h3>Menu</h3>
+        <div id="menuItems"></div>
+      </section>
+    </div> 
+  </div> 
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

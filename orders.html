@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h3>Your Restaurant</h3>
+        <div class="menu-list">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="orders.html">Your Orders</a></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <h2>Your Orders</h2>
+        <div id="orderList"></div>
+      </div>
+    </div>
+
+    <script>
+      // Order List
+      document.addEventListener("DOMContentLoaded", () => {
+        const orderList = document.getElementById("orderList");
+        const orderData = JSON.parse(localStorage.getItem("userOrder"));
+
+        if (!orderData || !orderData.order) {
+          orderList.innerHTML = "<p>No orders found.</p>";
+          return;
+        }
+
+        orderData.order.forEach((burger) => {
+          const orderItem = document.createElement("div");
+          orderItem.classList.add("order-item");
+          orderItem.innerHTML = `
+      <img src="${burger.imgSrc}" alt="${burger.name}" />
+      <h4>${burger.name}</h4>
+      <p>$${burger.price.toFixed(2)}</p>
+    `;
+          orderList.appendChild(orderItem);
+        });
+
+
+
+      // Order preparation
+      orderPrep()
+        .then((status) => payOrder(status))
+        .then((finalStatus) => {
+          if (finalStatus.paid) {
+            thankyouFnc();
+          }
+        })
+        .catch((err) => console.error(err));
+    });
+
+      function orderPrep() {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            console.log("Order prepared!");
+            resolve({ order_status: true, paid: false });
+          }, 1500);
+        });
+      }
+
+        
+      // Payment
+      function payOrder(status) {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            console.log("Payment successful!");
+            resolve({ ...status, paid: true });
+          }, 1000);
+        });
+      }
+
+
+      // Thank You msg
+      function thankyouFnc() {
+        alert("Thank you for eating with us today!");
+        localStorage.removeItem("userOrder");
+      }
+    </script>
+  </body>
+</html>
